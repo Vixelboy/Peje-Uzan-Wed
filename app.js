@@ -444,19 +444,66 @@
     }
   }
 
+  function removeUnlockListeners() {
+    document.removeEventListener("pointerdown", handleFirstInteraction);
+    document.removeEventListener("touchstart", handleFirstInteraction);
+    document.removeEventListener("keydown", handleFirstInteraction);
+  }
+
   function startMusic() {
     if (isPlaying) return;
-    isPlaying = true;
-    musicBtn?.classList.add("is-playing");
+    removeUnlockListeners();
 
     if (audioEl && audioEl.src) {
-      audioEl.play().catch(() => {
-        playSoftChimeLoop();
-      });
+      const playPromise = audioEl.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            isPlaying = true;
+            musicBtn?.classList.add("is-playing");
+          })
+          .catch((err) => {
+            if (err && err.name !== "NotAllowedError") {
+              isPlaying = true;
+              musicBtn?.classList.add("is-playing");
+              playSoftChimeLoop();
+            }
+          });
+      } else {
+        isPlaying = true;
+        musicBtn?.classList.add("is-playing");
+      }
     } else {
+      isPlaying = true;
+      musicBtn?.classList.add("is-playing");
       playSoftChimeLoop();
     }
   }
+
+  function handleFirstInteraction(e) {
+    if (e && musicBtn && musicBtn.contains(e.target)) return;
+    startMusic();
+  }
+
+  // Coba putar otomatis saat halaman baru dibuka; jika diblokir browser (iPhone/Chrome),
+  // otomatis mulai begitu layar disentuh/diklik di mana saja.
+  function tryAutoPlayOnLoad() {
+    if (audioEl && audioEl.src) {
+      const p = audioEl.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          isPlaying = true;
+          musicBtn?.classList.add("is-playing");
+        }).catch(() => {
+          document.addEventListener("pointerdown", handleFirstInteraction, { once: true });
+          document.addEventListener("touchstart", handleFirstInteraction, { once: true });
+          document.addEventListener("keydown", handleFirstInteraction, { once: true });
+        });
+      }
+    }
+  }
+
+  tryAutoPlayOnLoad();
 
   function stopMusic() {
     isPlaying = false;
@@ -465,7 +512,8 @@
     clearInterval(chimeTimer);
   }
 
-  musicBtn?.addEventListener("click", () => {
+  musicBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
     if (isPlaying) {
       stopMusic();
     } else {

@@ -22,7 +22,7 @@ window.WEDDING_DATA = {
     fatherName: "Alm. Bapak Deni Slamet Sukmara",
     motherName: "Ibu Lina Herlina",
     instagram: "",
-    photo: "pengantian wanita.jpeg",
+    photo: "assets/photos/bride.jpg",
   },
 
   // Pengantin Pria
@@ -33,7 +33,7 @@ window.WEDDING_DATA = {
     fatherName: "Bapak Dadang Rohendi",
     motherName: "Ibu Neni Siti Juwita / (Lala Rasmanah)",
     instagram: "",
-    photo: "pengantin laki laki.jpeg",
+    photo: "assets/photos/groom.jpg",
   },
 
   // Kutipan / Ayat Suci
@@ -107,8 +107,8 @@ window.WEDDING_DATA = {
     { src: "foto 5.jpeg", caption: "Momen Bahagia 5" },
     { src: "foto 6.jpeg", caption: "Momen Bahagia 6" },
     { src: "foto 7.jpeg", caption: "Momen Bahagia 7" },
-    { src: "foto 10.jpeg", caption: "Momen Bahagia 8" },
-    { src: "foto 11.jpeg", caption: "Momen Bahagia 9" },
+    { src: "assets/photos/gallery-10.jpg", caption: "Momen Bahagia 8" },
+    { src: "assets/photos/gallery-11.jpg", caption: "Momen Bahagia 9" },
   ],
 
   // Amplop Digital

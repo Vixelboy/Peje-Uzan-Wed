@@ -2,8 +2,14 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>Undangan Pernikahan — Putri &amp; Fauzan</title>
+    <link rel="preload" as="image" href="awal-cover.jpg" />
+    <link rel="preload" as="image" href="assets/photos/bride.jpg" />
+    <link rel="preload" as="image" href="assets/photos/groom.jpg" />
     <meta
       name="description"
       content="Sabtu, 19 Desember 2026 — Dengan memohon rahmat Allah SWT, kami mengundang Anda menghadiri hari bahagia Putri &amp; Fauzan."
@@ -59,9 +65,10 @@
       <div class="intro-bg-blur" aria-hidden="true"></div>
       <div class="intro-artwork-wrap" id="intro-artwork-wrap" aria-hidden="true">
         <img
-          src="awal.png"
+          src="awal-cover.jpg"
           alt="The Wedding of Putri &amp; Fauzan"
           class="intro-artwork"
+          fetchpriority="high"
         />
       </div>
       <div class="intro-vignette"></div>
@@ -518,7 +525,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <!-- Audio element -->
-    <audio id="bg-music" loop preload="auto"></audio>
+    <audio id="bg-music" loop preload="auto" playsinline></audio>
 
     <!-- Scripts -->
     <script src="data.js"></script>
