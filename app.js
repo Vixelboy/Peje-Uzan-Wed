@@ -123,12 +123,6 @@
 
   setupEvent("akad", data.events.akad);
   setupEvent("resepsi", data.events.resepsi);
-  if (data.events.resepsi.dressCode) {
-    setText(
-      "resepsi-dresscode",
-      `Dress Code: ${data.events.resepsi.dressCode}`
-    );
-  }
 
   // Simpan ke Kalender (.ics download)
   function downloadICS(ev, startIso, durationHours) {

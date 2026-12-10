@@ -66,7 +66,6 @@ window.WEDDING_DATA = {
       address:
         "Kp. Awingombong RT 04/07, Desa Cikalong, Kecamatan Cimaung, Kabupaten Bandung",
       mapUrl: "https://maps.app.goo.gl/Fe3QQwzdFufH1i8z5",
-      dressCode: "Biru Denim, Soft Pink, atau Abu Silver",
     },
   },
 

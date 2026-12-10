@@ -1,535 +1,466 @@
 <!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
-    <title>Undangan Pernikahan — Putri &amp; Fauzan</title>
-    <link rel="preload" as="image" href="awal-cover.jpg" />
-    <link rel="preload" as="image" href="assets/photos/bride.jpg" />
-    <link rel="preload" as="image" href="assets/photos/groom.jpg" />
-    <meta
-      name="description"
-      content="Sabtu, 19 Desember 2026 — Dengan memohon rahmat Allah SWT, kami mengundang Anda menghadiri hari bahagia Putri &amp; Fauzan."
-    />
 
-    <!-- Open Graph / WhatsApp Link Preview -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Undangan Pernikahan — Putri &amp; Fauzan" />
-    <meta
-      property="og:description"
-      content="Sabtu, 19 Desember 2026 • Klik untuk membuka undangan pernikahan Putri &amp; Fauzan."
-    />
-    <meta property="og:url" content="https://peje-uzan-wed.vercel.app/" />
-    <meta property="og:image" content="https://peje-uzan-wed.vercel.app/og-preview.jpg" />
-    <meta property="og:image:secure_url" content="https://peje-uzan-wed.vercel.app/og-preview.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="720" />
-    <meta property="og:image:height" content="1033" />
-    <meta property="og:image:alt" content="The Wedding of Putri &amp; Fauzan" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Undangan Pernikahan — Putri &amp; Fauzan</title>
+  <link rel="preload" as="image" href="awal-cover.jpg" />
+  <link rel="preload" as="image" href="assets/photos/bride.jpg" />
+  <link rel="preload" as="image" href="assets/photos/groom.jpg" />
+  <meta name="description"
+    content="Sabtu, 19 Desember 2026 — Dengan memohon rahmat Allah SWT, kami mengundang Anda menghadiri hari bahagia Putri &amp; Fauzan." />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Undangan Pernikahan — Putri &amp; Fauzan" />
-    <meta
-      name="twitter:description"
-      content="Sabtu, 19 Desember 2026 • Klik untuk membuka undangan pernikahan Putri &amp; Fauzan."
-    />
-    <meta name="twitter:image" content="https://peje-uzan-wed.vercel.app/og-preview.jpg" />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Undangan Pernikahan — Putri &amp; Fauzan" />
+  <meta property="og:description"
+    content="Sabtu, 19 Desember 2026 • Klik untuk membuka undangan pernikahan Putri &amp; Fauzan." />
+  <meta property="og:url" content="https://peje-uzan-wed.vercel.app/" />
+  <meta property="og:image" content="https://peje-uzan-wed.vercel.app/og-preview.jpg" />
+  <meta property="og:image:secure_url" content="https://peje-uzan-wed.vercel.app/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="720" />
+  <meta property="og:image:height" content="1033" />
+  <meta property="og:image:alt" content="The Wedding of Putri &amp; Fauzan" />
 
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="styles.css" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Undangan Pernikahan — Putri &amp; Fauzan" />
+  <meta name="twitter:description"
+    content="Sabtu, 19 Desember 2026 • Klik untuk membuka undangan pernikahan Putri &amp; Fauzan." />
+  <meta name="twitter:image" content="https://peje-uzan-wed.vercel.app/og-preview.jpg" />
 
-    <!-- Three.js CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  </head>
-  <body class="locked">
-    <!-- =================================================================== -->
-    <!-- 3D WEBGL CANVAS (Intro Forest & Ambient Background)                  -->
-    <!-- =================================================================== -->
-    <canvas id="three-canvas" aria-hidden="true"></canvas>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
 
-    <!-- =================================================================== -->
-    <!-- INTRO 3D OVERLAY (Awal.png + Animasi 3D Pepohonan & Kelopak)        -->
-    <!-- =================================================================== -->
-    <section id="intro-overlay" class="intro-overlay" aria-label="Pembuka Undangan">
-      <div class="intro-bg-blur" aria-hidden="true"></div>
-      <div class="intro-artwork-wrap" id="intro-artwork-wrap" aria-hidden="true">
-        <img
-          src="awal-cover.jpg"
-          alt="The Wedding of Putri &amp; Fauzan"
-          class="intro-artwork"
-          fetchpriority="high"
-        />
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body class="locked">
+  <!-- =================================================================== -->
+  <!-- 3D WEBGL CANVAS (Intro Forest & Ambient Background)                  -->
+  <!-- =================================================================== -->
+  <canvas id="three-canvas" aria-hidden="true"></canvas>
+
+  <!-- =================================================================== -->
+  <!-- INTRO 3D OVERLAY (Awal.png + Animasi 3D Pepohonan & Kelopak)        -->
+  <!-- =================================================================== -->
+  <section id="intro-overlay" class="intro-overlay" aria-label="Pembuka Undangan">
+    <div class="intro-bg-blur" aria-hidden="true"></div>
+    <div class="intro-artwork-wrap" id="intro-artwork-wrap" aria-hidden="true">
+      <img src="awal-cover.jpg" alt="The Wedding of Putri &amp; Fauzan" class="intro-artwork" fetchpriority="high" />
+    </div>
+    <div class="intro-vignette"></div>
+
+    <div class="intro-content intro-content-bottom">
+      <h1 class="sr-only" id="intro-couple-names">
+        <span class="name-bride">Putri</span>
+        <span class="name-amp">&amp;</span>
+        <span class="name-groom">Fauzan</span>
+      </h1>
+
+      <div class="guest-card reveal-intro delay-2">
+        <p class="guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <h2 class="guest-name" id="guest-name-display">Tamu Undangan</h2>
+        <p class="guest-note">
+          Mengundang Anda untuk menghadiri hari bahagia kami.
+        </p>
       </div>
-      <div class="intro-vignette"></div>
 
-      <div class="intro-content intro-content-bottom">
-        <h1 class="sr-only" id="intro-couple-names">
-          <span class="name-bride">Putri</span>
-          <span class="name-amp">&amp;</span>
-          <span class="name-groom">Fauzan</span>
-        </h1>
+      <button id="btn-open-invitation" class="btn-open reveal-intro delay-3" type="button">
+        <span class="btn-open-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </span>
+        <span>Buka Undangan</span>
+      </button>
+    </div>
+  </section>
 
-        <div class="guest-card reveal-intro delay-2">
-          <p class="guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-          <h2 class="guest-name" id="guest-name-display">Tamu Undangan</h2>
-          <p class="guest-note">
-            Mengundang Anda untuk menghadiri hari bahagia kami.
-          </p>
+  <!-- =================================================================== -->
+  <!-- MAIN INVITATION CONTENT (Muncul setelah klik Buka Undangan)         -->
+  <!-- =================================================================== -->
+  <main id="main-invitation" class="main-invitation" aria-hidden="true">
+    <!-- 1. HERO SECTION -->
+    <section id="section-hero" class="hero-section">
+      <div class="container hero-container">
+        <div class="monogram-crest fade-up">
+          <div class="crest-ring"></div>
+          <span id="hero-monogram">P &amp; F</span>
         </div>
 
-        <button
-          id="btn-open-invitation"
-          class="btn-open reveal-intro delay-3"
-          type="button"
-        >
-          <span class="btn-open-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-              <polyline points="22,6 12,13 2,6"></polyline>
-            </svg>
-          </span>
-          <span>Buka Undangan</span>
-        </button>
+        <p class="hero-kicker fade-up">WALIMATUL URSY</p>
+        <h2 class="hero-title fade-up" id="hero-couple-names">
+          Peje &amp; Uzan
+        </h2>
+        <p class="hero-subtitle fade-up" id="hero-wedding-date">
+          Sabtu, 19 Desember 2026
+        </p>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-wrapper fade-up" aria-label="Hitung Mundur Pernikahan">
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-days">00</span>
+            <span class="countdown-label">Hari</span>
+          </div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-hours">00</span>
+            <span class="countdown-label">Jam</span>
+          </div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-minutes">00</span>
+            <span class="countdown-label">Menit</span>
+          </div>
+          <div class="countdown-sep">:</div>
+          <div class="countdown-box">
+            <span class="countdown-num" id="cd-seconds">00</span>
+            <span class="countdown-label">Detik</span>
+          </div>
+        </div>
+
+        <a href="#section-quote" class="scroll-indicator fade-up" aria-label="Gulir ke bawah">
+          <span>Gulir ke Bawah</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- MAIN INVITATION CONTENT (Muncul setelah klik Buka Undangan)         -->
-    <!-- =================================================================== -->
-    <main id="main-invitation" class="main-invitation" aria-hidden="true">
-      <!-- 1. HERO SECTION -->
-      <section id="section-hero" class="hero-section">
-        <div class="container hero-container">
-          <div class="monogram-crest fade-up">
-            <div class="crest-ring"></div>
-            <span id="hero-monogram">P &amp; F</span>
+    <!-- 2. QUOTE / AYAT SUCI -->
+    <section id="section-quote" class="section quote-section">
+      <div class="container">
+        <div class="glass-card quote-card fade-up">
+          <div class="floral-divider" aria-hidden="true">
+            <span class="line"></span>
+            <span class="diamond">❖</span>
+            <span class="line"></span>
           </div>
+          <p class="quote-arabic" id="quote-arabic" dir="rtl"></p>
+          <p class="quote-text" id="quote-text"></p>
+          <p class="quote-source" id="quote-source"></p>
+        </div>
+      </div>
+    </section>
 
-          <p class="hero-kicker fade-up">WALIMATUL URSY</p>
-          <h2 class="hero-title fade-up" id="hero-couple-names">
-            Peje &amp; Uzan
-          </h2>
-          <p class="hero-subtitle fade-up" id="hero-wedding-date">
-            Sabtu, 19 Desember 2026
+    <!-- 3. PROFIL MEMPELAI -->
+    <section id="section-couple" class="section couple-section">
+      <div class="container">
+        <div class="section-header fade-up">
+          <span class="section-tag">MEMPELAI</span>
+          <h2 class="section-title">Assalamu’alaikum Warahmatullahi Wabarakatuh</h2>
+          <p class="section-desc">
+            Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud
+            menyelenggarakan pernikahan putra-putri kami:
           </p>
-
-          <!-- Countdown Timer -->
-          <div class="countdown-wrapper fade-up" aria-label="Hitung Mundur Pernikahan">
-            <div class="countdown-box">
-              <span class="countdown-num" id="cd-days">00</span>
-              <span class="countdown-label">Hari</span>
-            </div>
-            <div class="countdown-sep">:</div>
-            <div class="countdown-box">
-              <span class="countdown-num" id="cd-hours">00</span>
-              <span class="countdown-label">Jam</span>
-            </div>
-            <div class="countdown-sep">:</div>
-            <div class="countdown-box">
-              <span class="countdown-num" id="cd-minutes">00</span>
-              <span class="countdown-label">Menit</span>
-            </div>
-            <div class="countdown-sep">:</div>
-            <div class="countdown-box">
-              <span class="countdown-num" id="cd-seconds">00</span>
-              <span class="countdown-label">Detik</span>
-            </div>
-          </div>
-
-          <a href="#section-quote" class="scroll-indicator fade-up" aria-label="Gulir ke bawah">
-            <span>Gulir ke Bawah</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </a>
         </div>
-      </section>
 
-      <!-- 2. QUOTE / AYAT SUCI -->
-      <section id="section-quote" class="section quote-section">
-        <div class="container">
-          <div class="glass-card quote-card fade-up">
-            <div class="floral-divider" aria-hidden="true">
-              <span class="line"></span>
-              <span class="diamond">❖</span>
-              <span class="line"></span>
-            </div>
-            <p class="quote-arabic" id="quote-arabic" dir="rtl"></p>
-            <p class="quote-text" id="quote-text"></p>
-            <p class="quote-source" id="quote-source"></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. PROFIL MEMPELAI -->
-      <section id="section-couple" class="section couple-section">
-        <div class="container">
-          <div class="section-header fade-up">
-            <span class="section-tag">MEMPELAI</span>
-            <h2 class="section-title">Assalamu’alaikum Warahmatullahi Wabarakatuh</h2>
-            <p class="section-desc">
-              Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud
-              menyelenggarakan pernikahan putra-putri kami:
-            </p>
-          </div>
-
-          <div class="couple-grid">
-            <!-- Bride Card -->
-            <article class="couple-card fade-up">
-              <div class="couple-photo-frame">
-                <div class="photo-ring-outer"></div>
-                <div class="photo-ring-inner"></div>
-                <img
-                  id="bride-photo"
-                  src="assets/photos/bride.jpg"
-                  alt="Mempelai Wanita"
-                  class="couple-photo"
-                />
-                <div class="photo-fallback" aria-hidden="true">
-                  <span id="bride-initial">P</span>
-                </div>
+        <div class="couple-grid">
+          <!-- Bride Card -->
+          <article class="couple-card fade-up">
+            <div class="couple-photo-frame">
+              <div class="photo-ring-outer"></div>
+              <div class="photo-ring-inner"></div>
+              <img id="bride-photo" src="assets/photos/bride.jpg" alt="Mempelai Wanita" class="couple-photo" />
+              <div class="photo-fallback" aria-hidden="true">
+                <span id="bride-initial">P</span>
               </div>
-              <span class="couple-role">Mempelai Wanita</span>
-              <h3 class="couple-fullname" id="bride-fullname">Putri Ayu Lestari, S.Kom.</h3>
-              <p class="couple-parents" id="bride-parents"></p>
-              <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="couple-ig"
-                id="bride-ig"
-              >
-                @putriayulestari
+            </div>
+            <span class="couple-role">Mempelai Wanita</span>
+            <h3 class="couple-fullname" id="bride-fullname">Putri Ayu Lestari, S.Kom.</h3>
+            <p class="couple-parents" id="bride-parents"></p>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="couple-ig" id="bride-ig">
+              @putriayulestari
+            </a>
+          </article>
+
+          <div class="couple-ampersand fade-up" aria-hidden="true">&amp;</div>
+
+          <!-- Groom Card -->
+          <article class="couple-card fade-up">
+            <div class="couple-photo-frame">
+              <div class="photo-ring-outer"></div>
+              <div class="photo-ring-inner"></div>
+              <img id="groom-photo" src="assets/photos/groom.jpg" alt="Mempelai Pria" class="couple-photo" />
+              <div class="photo-fallback" aria-hidden="true">
+                <span id="groom-initial">R</span>
+              </div>
+            </div>
+            <span class="couple-role">Mempelai Pria</span>
+            <h3 class="couple-fullname" id="groom-fullname">Rizky Pratama Putra, S.T.</h3>
+            <p class="couple-parents" id="groom-parents"></p>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="couple-ig" id="groom-ig">
+              @rizkypratama
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KISAH CINTA (LOVE STORY) -->
+    <section id="section-story" class="section story-section">
+      <div class="container">
+        <div class="section-header fade-up">
+          <span class="section-tag">PERJALANAN CINTA</span>
+          <h2 class="section-title">Kisah Kami</h2>
+          <p class="section-desc">
+            Setiap langkah kecil yang membawa kami hingga ke titik terindah ini.
+          </p>
+        </div>
+
+        <div class="timeline" id="love-story-timeline">
+          <!-- Diisi otomatis dari data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DETAIL ACARA -->
+    <section id="section-events" class="section events-section">
+      <div class="container">
+        <div class="section-header fade-up">
+          <span class="section-tag">WAKTU &amp; LOKASI</span>
+          <h2 class="section-title">Rangkaian Acara</h2>
+          <p class="section-desc">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+            Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+          </p>
+        </div>
+
+        <div class="events-grid">
+          <!-- Akad Nikah -->
+          <article class="glass-card event-card fade-up">
+            <div class="event-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path
+                  d="M12 21s-7-4.35-9-8.5C1.5 9.4 3.5 6 7 6c2 0 3.5 1 5 2.7C13.5 7 15 6 17 6c3.5 0 5.5 3.4 4 6.5-2 4.15-9 8.5-9 8.5z">
+                </path>
+              </svg>
+            </div>
+            <h3 class="event-title" id="akad-title">Akad Nikah</h3>
+            <div class="event-meta">
+              <p class="event-date" id="akad-date"></p>
+              <p class="event-time" id="akad-time"></p>
+            </div>
+            <div class="event-location">
+              <strong id="akad-venue"></strong>
+              <p id="akad-address"></p>
+            </div>
+            <div class="event-actions">
+              <a id="akad-map" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                Lihat Lokasi
               </a>
-            </article>
-
-            <div class="couple-ampersand fade-up" aria-hidden="true">&amp;</div>
-
-            <!-- Groom Card -->
-            <article class="couple-card fade-up">
-              <div class="couple-photo-frame">
-                <div class="photo-ring-outer"></div>
-                <div class="photo-ring-inner"></div>
-                <img
-                  id="groom-photo"
-                  src="assets/photos/groom.jpg"
-                  alt="Mempelai Pria"
-                  class="couple-photo"
-                />
-                <div class="photo-fallback" aria-hidden="true">
-                  <span id="groom-initial">R</span>
-                </div>
-              </div>
-              <span class="couple-role">Mempelai Pria</span>
-              <h3 class="couple-fullname" id="groom-fullname">Rizky Pratama Putra, S.T.</h3>
-              <p class="couple-parents" id="groom-parents"></p>
-              <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="couple-ig"
-                id="groom-ig"
-              >
-                @rizkypratama
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. KISAH CINTA (LOVE STORY) -->
-      <section id="section-story" class="section story-section">
-        <div class="container">
-          <div class="section-header fade-up">
-            <span class="section-tag">PERJALANAN CINTA</span>
-            <h2 class="section-title">Kisah Kami</h2>
-            <p class="section-desc">
-              Setiap langkah kecil yang membawa kami hingga ke titik terindah ini.
-            </p>
-          </div>
-
-          <div class="timeline" id="love-story-timeline">
-            <!-- Diisi otomatis dari data.js -->
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. DETAIL ACARA -->
-      <section id="section-events" class="section events-section">
-        <div class="container">
-          <div class="section-header fade-up">
-            <span class="section-tag">WAKTU &amp; LOKASI</span>
-            <h2 class="section-title">Rangkaian Acara</h2>
-            <p class="section-desc">
-              Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
-              Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
-            </p>
-          </div>
-
-          <div class="events-grid">
-            <!-- Akad Nikah -->
-            <article class="glass-card event-card fade-up">
-              <div class="event-icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <path d="M12 21s-7-4.35-9-8.5C1.5 9.4 3.5 6 7 6c2 0 3.5 1 5 2.7C13.5 7 15 6 17 6c3.5 0 5.5 3.4 4 6.5-2 4.15-9 8.5-9 8.5z"></path>
-                </svg>
-              </div>
-              <h3 class="event-title" id="akad-title">Akad Nikah</h3>
-              <div class="event-meta">
-                <p class="event-date" id="akad-date"></p>
-                <p class="event-time" id="akad-time"></p>
-              </div>
-              <div class="event-location">
-                <strong id="akad-venue"></strong>
-                <p id="akad-address"></p>
-              </div>
-              <div class="event-actions">
-                <a
-                  id="akad-map"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-secondary"
-                >
-                  Lihat Lokasi
-                </a>
-                <button
-                  type="button"
-                  class="btn-outline"
-                  id="btn-cal-akad"
-                >
-                  Simpan Kalender
-                </button>
-              </div>
-            </article>
-
-            <!-- Resepsi -->
-            <article class="glass-card event-card event-card-highlight fade-up">
-              <div class="event-icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                </svg>
-              </div>
-              <h3 class="event-title" id="resepsi-title">Resepsi Pernikahan</h3>
-              <div class="event-meta">
-                <p class="event-date" id="resepsi-date"></p>
-                <p class="event-time" id="resepsi-time"></p>
-              </div>
-              <div class="event-location">
-                <strong id="resepsi-venue"></strong>
-                <p id="resepsi-address"></p>
-              </div>
-              <div class="dresscode-pill" id="resepsi-dresscode">
-                Dress Code: Biru Denim, Soft Pink, atau Abu Silver
-              </div>
-              <div class="event-actions">
-                <a
-                  id="resepsi-map"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-secondary"
-                >
-                  Lihat Lokasi
-                </a>
-                <button
-                  type="button"
-                  class="btn-outline"
-                  id="btn-cal-resepsi"
-                >
-                  Simpan Kalender
-                </button>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. GALERI FOTO -->
-      <section id="section-gallery" class="section gallery-section">
-        <div class="container">
-          <div class="section-header fade-up">
-            <span class="section-tag">MOMEN BAHAGIA</span>
-            <h2 class="section-title">Galeri Foto</h2>
-            <p class="section-desc">
-              Potret kenangan yang terabadikan dalam nuansa penuh cinta.
-            </p>
-          </div>
-
-          <div class="gallery-grid" id="gallery-grid">
-            <!-- Diisi otomatis dari data.js -->
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. AMPLOP DIGITAL (WEDDING GIFT) -->
-      <section id="section-gift" class="section gift-section">
-        <div class="container">
-          <div class="section-header fade-up">
-            <span class="section-tag">TANDA KASIH</span>
-            <h2 class="section-title">Amplop Digital</h2>
-            <p class="section-desc">
-              Doa restu Anda merupakan karunia yang sangat berarti bagi kami.
-              Namun jika memberi adalah ungkapan tanda kasih, Anda dapat
-              mengirimkannya melalui:
-            </p>
-          </div>
-
-          <div class="gift-grid" id="gift-grid">
-            <!-- Diisi otomatis dari data.js -->
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. UCAPAN & DOA -->
-      <section id="section-rsvp" class="section rsvp-section">
-        <div class="container">
-          <div class="section-header fade-up">
-            <span class="section-tag">BUKU TAMU</span>
-            <h2 class="section-title">Ucapan &amp; Doa</h2>
-            <p class="section-desc">
-              Tuliskan ucapan selamat dan doa terbaik untuk kedua mempelai.
-            </p>
-          </div>
-
-          <div class="rsvp-layout">
-            <form id="rsvp-form" class="glass-card rsvp-form fade-up">
-              <div class="form-group">
-                <label for="rsvp-name">Nama Lengkap</label>
-                <input
-                  type="text"
-                  id="rsvp-name"
-                  required
-                  placeholder="Masukkan nama Anda"
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="rsvp-message">Ucapan &amp; Doa</label>
-                <textarea
-                  id="rsvp-message"
-                  rows="4"
-                  required
-                  placeholder="Tuliskan ucapan selamat dan doa untuk mempelai..."
-                ></textarea>
-              </div>
-
-              <button type="submit" class="btn-primary btn-full">
-                Kirim Ucapan &amp; Doa
+              <button type="button" class="btn-outline" id="btn-cal-akad">
+                Simpan Kalender
               </button>
-            </form>
+            </div>
+          </article>
 
-            <div class="glass-card wishes-panel fade-up">
-              <div class="wishes-header">
-                <h3>Ucapan &amp; Doa Tamu</h3>
-                <span class="wishes-count" id="wishes-count">0 Ucapan</span>
-              </div>
-              <div class="wishes-list" id="wishes-list">
-                <!-- Diisi otomatis -->
-              </div>
+          <!-- Resepsi -->
+          <article class="glass-card event-card event-card-highlight fade-up">
+            <div class="event-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                </polygon>
+              </svg>
+            </div>
+            <h3 class="event-title" id="resepsi-title">Resepsi Pernikahan</h3>
+            <div class="event-meta">
+              <p class="event-date" id="resepsi-date"></p>
+              <p class="event-time" id="resepsi-time"></p>
+            </div>
+            <div class="event-location">
+              <strong id="resepsi-venue"></strong>
+              <p id="resepsi-address"></p>
+            </div>
+            <div class="event-actions">
+              <a id="resepsi-map" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                Lihat Lokasi
+              </a>
+              <button type="button" class="btn-outline" id="btn-cal-resepsi">
+                Simpan Kalender
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GALERI FOTO -->
+    <section id="section-gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-header fade-up">
+          <span class="section-tag">MOMEN BAHAGIA</span>
+          <h2 class="section-title">Galeri Foto</h2>
+          <p class="section-desc">
+            Potret kenangan yang terabadikan dalam nuansa penuh cinta.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Diisi otomatis dari data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. AMPLOP DIGITAL (WEDDING GIFT) -->
+    <section id="section-gift" class="section gift-section">
+      <div class="container">
+        <div class="section-header fade-up">
+          <span class="section-tag">TANDA KASIH</span>
+          <h2 class="section-title">Amplop Digital</h2>
+          <p class="section-desc">
+            Doa restu Anda merupakan karunia yang sangat berarti bagi kami.
+            Namun jika memberi adalah ungkapan tanda kasih, Anda dapat
+            mengirimkannya melalui:
+          </p>
+        </div>
+
+        <div class="gift-grid" id="gift-grid">
+          <!-- Diisi otomatis dari data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. UCAPAN & DOA -->
+    <section id="section-rsvp" class="section rsvp-section">
+      <div class="container">
+        <div class="section-header fade-up">
+          <span class="section-tag">BUKU TAMU</span>
+          <h2 class="section-title">Ucapan &amp; Doa</h2>
+          <p class="section-desc">
+            Tuliskan ucapan selamat dan doa terbaik untuk kedua mempelai.
+          </p>
+        </div>
+
+        <div class="rsvp-layout">
+          <form id="rsvp-form" class="glass-card rsvp-form fade-up">
+            <div class="form-group">
+              <label for="rsvp-name">Nama Lengkap</label>
+              <input type="text" id="rsvp-name" required placeholder="Masukkan nama Anda" />
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-message">Ucapan &amp; Doa</label>
+              <textarea id="rsvp-message" rows="4" required
+                placeholder="Tuliskan ucapan selamat dan doa untuk mempelai..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary btn-full">
+              Kirim Ucapan &amp; Doa
+            </button>
+          </form>
+
+          <div class="glass-card wishes-panel fade-up">
+            <div class="wishes-header">
+              <h3>Ucapan &amp; Doa Tamu</h3>
+              <span class="wishes-count" id="wishes-count">0 Ucapan</span>
+            </div>
+            <div class="wishes-list" id="wishes-list">
+              <!-- Diisi otomatis -->
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 9. FOOTER -->
-      <footer class="footer">
-        <div class="container footer-content">
-          <p class="footer-thanks">
-            Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami ucapkan
-            terima kasih.
-          </p>
-          <p class="footer-salam">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
-          <h3 class="footer-names" id="footer-couple-names">Peje &amp; Uzan</h3>
-        </div>
-      </footer>
-    </main>
+    <!-- 9. FOOTER -->
+    <footer class="footer">
+      <div class="container footer-content">
+        <p class="footer-thanks">
+          Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami ucapkan
+          terima kasih.
+        </p>
+        <p class="footer-salam">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+        <h3 class="footer-names" id="footer-couple-names">Peje &amp; Uzan</h3>
+      </div>
+    </footer>
+  </main>
 
-    <!-- =================================================================== -->
-    <!-- FLOATING NAVIGATION DOCK & MUSIC PLAYER                             -->
-    <!-- =================================================================== -->
-    <nav id="floating-dock" class="floating-dock" aria-label="Navigasi Cepat">
-      <a href="#section-hero" class="dock-item" title="Beranda">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-        </svg>
-        <span>Beranda</span>
-      </a>
-      <a href="#section-couple" class="dock-item" title="Mempelai">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-        </svg>
-        <span>Mempelai</span>
-      </a>
-      <a href="#section-events" class="dock-item" title="Acara">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-          <line x1="16" y1="2" x2="16" y2="6"></line>
-          <line x1="8" y1="2" x2="8" y2="6"></line>
-          <line x1="3" y1="10" x2="21" y2="10"></line>
-        </svg>
-        <span>Acara</span>
-      </a>
-      <a href="#section-gallery" class="dock-item" title="Galeri">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-          <circle cx="8.5" cy="8.5" r="1.5"></circle>
-          <polyline points="21 15 16 10 5 21"></polyline>
-        </svg>
-        <span>Galeri</span>
-      </a>
-      <a href="#section-rsvp" class="dock-item" title="RSVP">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        </svg>
-        <span>Ucapan</span>
-      </a>
-      <button
-        id="btn-music-toggle"
-        class="dock-music"
-        type="button"
-        title="Putar / Jeda Musik"
-        aria-label="Putar atau jeda musik latar"
-      >
-        <span class="music-bars" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-      </button>
-    </nav>
+  <!-- =================================================================== -->
+  <!-- FLOATING NAVIGATION DOCK & MUSIC PLAYER                             -->
+  <!-- =================================================================== -->
+  <nav id="floating-dock" class="floating-dock" aria-label="Navigasi Cepat">
+    <a href="#section-hero" class="dock-item" title="Beranda">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      </svg>
+      <span>Beranda</span>
+    </a>
+    <a href="#section-couple" class="dock-item" title="Mempelai">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path
+          d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+        </path>
+      </svg>
+      <span>Mempelai</span>
+    </a>
+    <a href="#section-events" class="dock-item" title="Acara">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+      <span>Acara</span>
+    </a>
+    <a href="#section-gallery" class="dock-item" title="Galeri">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <polyline points="21 15 16 10 5 21"></polyline>
+      </svg>
+      <span>Galeri</span>
+    </a>
+    <a href="#section-rsvp" class="dock-item" title="RSVP">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span>Ucapan</span>
+    </a>
+    <button id="btn-music-toggle" class="dock-music" type="button" title="Putar / Jeda Musik"
+      aria-label="Putar atau jeda musik latar">
+      <span class="music-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+  </nav>
 
-    <!-- =================================================================== -->
-    <!-- LIGHTBOX MODAL GALERI                                               -->
-    <!-- =================================================================== -->
-    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog">
-      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Tutup">
-        &times;
-      </button>
-      <img id="lightbox-img" src="" alt="Pratinjau Galeri" />
-      <p id="lightbox-caption" class="lightbox-caption"></p>
-    </div>
+  <!-- =================================================================== -->
+  <!-- LIGHTBOX MODAL GALERI                                               -->
+  <!-- =================================================================== -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Tutup">
+      &times;
+    </button>
+    <img id="lightbox-img" src="" alt="Pratinjau Galeri" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
 
-    <!-- =================================================================== -->
-    <!-- TOAST NOTIFICATION                                                  -->
-    <!-- =================================================================== -->
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- =================================================================== -->
+  <!-- TOAST NOTIFICATION                                                  -->
+  <!-- =================================================================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <!-- Audio element -->
-    <audio id="bg-music" loop preload="auto" playsinline></audio>
+  <!-- Audio element -->
+  <audio id="bg-music" loop preload="auto" playsinline></audio>
 
-    <!-- Scripts -->
-    <script src="data.js"></script>
-    <script src="scene3d.js"></script>
-    <script src="app.js"></script>
-  </body>
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="scene3d.js"></script>
+  <script src="app.js"></script>
+</body>
+
 </html>
