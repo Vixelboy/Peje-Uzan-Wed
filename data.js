@@ -11,7 +11,7 @@ window.WEDDING_DATA = {
     introBrideName: "Putri",
     introGroomName: "Fauzan",
     hashtag: "",
-    musicUrl: "audio latar.mp3",
+    musicUrl: "assets/music/berpayung-tuhan.mp3",
   },
 
   // Pengantin Wanita
@@ -120,14 +120,13 @@ window.WEDDING_DATA = {
     },
   ],
 
-  initialWishes: [
-    {
-      name: "Keluarga Besar Cimaung",
-      attendance: "Hadir",
-      guests: 2,
-      message:
-        "Selamat menempuh hidup baru untuk Peje & Uzan! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.",
-      time: "Baru saja",
-    },
-  ],
+  initialWishes: [],
+
+  // Database Supabase (Isi url & anonKey dari Dashboard Supabase -> Settings -> API)
+  // Selama masih kosong (""), ucapan disimpan di browser masing-masing (localStorage).
+  supabase: {
+    url: "",
+    anonKey: "",
+    table: "wishes",
+  },
 };

@@ -319,13 +319,20 @@
   setInterval(updateCountdown, 1000);
 
   // ==========================================================================
-  // 8. RSVP & UCAPAN (LocalStorage)
+  // 8. UCAPAN & DOA (Vercel /api/wishes Env + Direct Supabase + LocalStorage)
   // ==========================================================================
-  const STORAGE_KEY = "undangan_putri_wishes_v1";
+  const STORAGE_KEY = "undangan_putri_wishes_v2";
   const wishesListEl = document.getElementById("wishes-list");
   const wishesCountEl = document.getElementById("wishes-count");
+  const sb = data.supabase || {};
+  const useDirectSupabase = Boolean(
+    sb.url && sb.anonKey && sb.url.startsWith("https://")
+  );
+  const sbBaseUrl = (sb.url || "").replace(/\/+$/, "");
+  const sbTable = sb.table || "wishes";
+  let cloudMode = useDirectSupabase ? "direct" : "local";
 
-  function loadWishes() {
+  function loadLocalWishes() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) return JSON.parse(saved);
@@ -335,7 +342,7 @@
     return data.initialWishes || [];
   }
 
-  function saveWishes(list) {
+  function saveLocalWishes(list) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
     } catch {
@@ -351,20 +358,47 @@
       .replace(/"/g, "&quot;");
   }
 
-  function renderWishes() {
-    const wishes = loadWishes();
+  function formatWishTime(isoOrText) {
+    if (!isoOrText) return "Baru saja";
+    const parsed = Date.parse(isoOrText);
+    if (Number.isNaN(parsed)) return isoOrText;
+
+    const diffSec = Math.max(0, Math.floor((Date.now() - parsed) / 1000));
+    if (diffSec < 60) return "Baru saja";
+    if (diffSec < 3600) return `${Math.floor(diffSec / 60)} menit lalu`;
+    if (diffSec < 86400) return `${Math.floor(diffSec / 3600)} jam lalu`;
+    return new Date(parsed).toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  }
+
+  function renderWishesList(wishes) {
+    const list = Array.isArray(wishes) ? wishes : [];
     if (wishesCountEl) {
-      wishesCountEl.textContent = `${wishes.length} Ucapan`;
+      wishesCountEl.textContent = `${list.length} Ucapan`;
     }
     if (!wishesListEl) return;
 
-    wishesListEl.innerHTML = wishes
+    if (list.length === 0) {
+      wishesListEl.innerHTML = `
+        <div class="wish-item">
+          <p class="wish-msg" style="text-align:center;color:var(--text-muted);margin:0;">
+            Belum ada ucapan. Jadilah yang pertama memberikan doa terbaik untuk kedua mempelai.
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    wishesListEl.innerHTML = list
       .map(
         (w) => `
       <div class="wish-item">
         <div class="wish-top">
           <span class="wish-author">${escapeHtml(w.name)}</span>
-          <span class="wish-time">${escapeHtml(w.time || "Baru saja")}</span>
+          <span class="wish-time">${escapeHtml(formatWishTime(w.created_at || w.time))}</span>
         </div>
         <p class="wish-msg">${escapeHtml(w.message)}</p>
       </div>
@@ -373,25 +407,127 @@
       .join("");
   }
 
-  renderWishes();
+  async function fetchSupabaseWishes() {
+    const endpoint = `${sbBaseUrl}/rest/v1/${encodeURIComponent(
+      sbTable
+    )}?select=id,name,message,created_at&order=created_at.desc&limit=100`;
 
-  document.getElementById("rsvp-form")?.addEventListener("submit", (e) => {
+    const res = await fetch(endpoint, {
+      headers: {
+        apikey: sb.anonKey,
+        Authorization: `Bearer ${sb.anonKey}`,
+      },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
+
+  async function postSupabaseWish(name, message) {
+    const endpoint = `${sbBaseUrl}/rest/v1/${encodeURIComponent(sbTable)}`;
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: sb.anonKey,
+        Authorization: `Bearer ${sb.anonKey}`,
+        Prefer: "return=representation",
+      },
+      body: JSON.stringify({ name, message }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
+
+  async function fetchApiWishes() {
+    const res = await fetch("/api/wishes", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
+
+  async function postApiWish(name, message) {
+    const res = await fetch("/api/wishes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, message }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  }
+
+  async function initWishes() {
+    if (cloudMode === "direct") {
+      try {
+        const rows = await fetchSupabaseWishes();
+        renderWishesList(rows);
+        return;
+      } catch {
+        // Fallback below
+      }
+    } else {
+      try {
+        const rows = await fetchApiWishes();
+        cloudMode = "api";
+        renderWishesList(rows);
+        return;
+      } catch {
+        // /api/wishes tidak tersedia di localhost statis; pakai localStorage
+      }
+    }
+    renderWishesList(loadLocalWishes());
+  }
+
+  initWishes();
+
+  document.getElementById("rsvp-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = document.getElementById("rsvp-name")?.value.trim();
-    const message = document.getElementById("rsvp-message")?.value.trim();
+    const form = e.target;
+    const nameInput = document.getElementById("rsvp-name");
+    const msgInput = document.getElementById("rsvp-message");
+    const submitBtn = form.querySelector('button[type="submit"]');
 
+    const name = nameInput?.value.trim();
+    const message = msgInput?.value.trim();
     if (!name || !message) return;
 
-    const wishes = loadWishes();
+    if (cloudMode === "direct" || cloudMode === "api") {
+      const originalText = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Mengirim...";
+      }
+      try {
+        if (cloudMode === "direct") {
+          await postSupabaseWish(name, message);
+          const rows = await fetchSupabaseWishes();
+          renderWishesList(rows);
+        } else {
+          await postApiWish(name, message);
+          const rows = await fetchApiWishes();
+          renderWishesList(rows);
+        }
+        form.reset();
+        showToast("Terima kasih! Ucapan & doa Anda sudah tersimpan.");
+      } catch {
+        showToast("Gagal mengirim ke server. Silakan coba lagi.");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      }
+      return;
+    }
+
+    const wishes = loadLocalWishes();
     wishes.unshift({
       name,
       message,
       time: "Baru saja",
     });
-    saveWishes(wishes);
-    renderWishes();
+    saveLocalWishes(wishes);
+    renderWishesList(wishes);
 
-    e.target.reset();
+    form.reset();
     showToast("Terima kasih! Ucapan & doa Anda telah tersimpan.");
   });
 
