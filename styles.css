@@ -1049,12 +1049,15 @@ body:not(.locked) .main-invitation {
    7. GIFT SECTION
    ========================================================================== */
 .gift-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
 }
 
 .gift-card {
+  width: 100%;
+  max-width: 340px;
   padding: 22px 18px;
   text-align: center;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(251, 224, 230, 0.45));

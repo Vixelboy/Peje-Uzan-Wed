@@ -111,17 +111,12 @@ window.WEDDING_DATA = {
     { src: "foto 11.jpeg", caption: "Momen Bahagia 9" },
   ],
 
-  // Amplop Digital (Opsional, bisa disesuaikan)
+  // Amplop Digital
   gifts: [
     {
-      bank: "Bank BCA",
-      accountNumber: "1234 5678 90",
+      bank: "SeaBank",
+      accountNumber: "901968549506",
       accountName: "Putri Pujawati",
-    },
-    {
-      bank: "Bank Mandiri",
-      accountNumber: "1330 0098 7654 3",
-      accountName: "Fauzan Ainun Najib",
     },
   ],
 

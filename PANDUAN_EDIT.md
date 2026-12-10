@@ -24,3 +24,8 @@ Tambahkan `?to=Nama+Tamu` di akhir URL undangan agar nama tamu muncul otomatis d
 Contoh:
 - `https://domain-anda.com/?to=Bapak+Ahmad+dan+Keluarga`
 - `https://domain-anda.com/?to=Nadia+Putri`
+
+## 5. Agar Preview Gambar Muncul Saat Share di WhatsApp
+1. Undangan harus sudah di-*upload* ke hosting HTTPS publik (misalnya Vercel, Netlify, GitHub Pages, atau Cloudflare Pages) karena WhatsApp tidak bisa membaca link `localhost`.
+2. Buka `index.html`, lalu ganti `https://DOMAIN-ANDA.com/` pada tag `og:url`, `og:image`, `og:image:secure_url`, dan `twitter:image` dengan alamat website asli Anda (tetap arahkan ke `og-preview.jpg`, versi ringan dari `awal.png` agar cepat terbaca WhatsApp).
+
